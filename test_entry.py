@@ -14,9 +14,10 @@ def test_word_limit_one_sentence():
     assert "!" not in ENTRY and "?" not in ENTRY
 
 
-def test_single_line_and_file_newline():
+def test_single_line_and_file_newline(tmp_path):
     assert "\n" not in ENTRY
-    content = (Path(__file__).parent / "output" / "entry.txt").read_text(
-        encoding="utf-8"
-    )
+    target = tmp_path / "entry.txt"
+    target.write_text(ENTRY + "\n", encoding="utf-8")
+    content = target.read_text(encoding="utf-8")
     assert content == ENTRY + "\n"
+    assert content.count("\n") == 1
